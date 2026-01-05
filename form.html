@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3E2723 0%, #8D6E63 50%, #D7CCC8 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: #EFEBE9;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(62, 39, 35, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4E342E;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6D4C41;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4E342E;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        label span {
+            color: #8D6E63;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #D7CCC8;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            color: #4E342E;
+            transition: all 0.3s ease;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #A1887F;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #8D6E63;
+            box-shadow: 0 0 0 3px rgba(141, 110, 99, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        small {
+            display: block;
+            margin-top: 6px;
+            color: #6D4C41;
+            font-size: 12px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #5D4037 0%, #8D6E63 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(93, 64, 55, 0.4);
+            opacity: 0.9;
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert.show {
+            display: block;
+        }
+        
+        .alert-success {
+            background: #D7CCC8;
+            border: 1px solid #BCAAA4;
+            color: #4E342E;
+        }
+        
+        .alert-error {
+            background: #FFCCBC;
+            border: 1px solid #FFAB91;
+            color: #5D4037;
+        }
+        
+        .alert ul {
+            margin: 10px 0 0 20px;
+        }
+        
+        .alert li {
+            margin-bottom: 5px;
+        }
+        
+        .success-data {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #BCAAA4;
+        }
+        
+        .success-data p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #4E342E;
+        }
+        
+        .success-data strong {
+            color: #6D4C41;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Form Pendaftaran Challenge</h1>
+        <p class="subtitle">Isi form di bawah dengan data yang valid</p>
+        
+        <!-- Alert Box -->
+        <div id="alertBox" class="alert"></div>
+        
+        <form id="myForm">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap <span>*</span></label>
+                <input 
+                    type="text" 
+                    id="nama" 
+                    name="nama" 
+                    placeholder="Masukkan nama lengkap"
+                    required
+                >
+                <small>Minimal 3 karakter</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email <span>*</span></label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="contoh@gmail.com atau contoh@yahoo.com"
+                    required
+                >
+                <small>Hanya @gmail.com atau @yahoo.com</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="nomor">Nomor Telepon <span>*</span></label>
+                <input 
+                    type="text" 
+                    id="nomor" 
+                    name="nomor" 
+                    placeholder="08123456789"
+                    required
+                >
+                <small>Minimal 10 digit angka</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="pesan">Pesan <span>*</span></label>
+                <textarea 
+                    id="pesan" 
+                    name="pesan" 
+                    placeholder="Tulis pesan Anda..."
+                    required
+                ></textarea>
+                <small>Minimal 10 karakter</small>
+            </div>
+            
+            <button type="submit" id="submitBtn">✉️ Kirim Data</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('myForm');
+        const alertBox = document.getElementById('alertBox');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Mengirim...';
+            
+            // Hide previous alerts
+            alertBox.classList.remove('show', 'alert-success', 'alert-error');
+            
+            // Get form data
+            const formData = {
+                nama: document.getElementById('nama').value,
+                email: document.getElementById('email').value,
+                nomor: document.getElementById('nomor').value,
+                pesan: document.getElementById('pesan').value
+            };
+            
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Show success message
+                    alertBox.className = 'alert alert-success show';
+                    alertBox.innerHTML = `
+                        <strong>✅ ${result.message}</strong>
+                        <div class="success-data">
+                            <p><strong>Nama:</strong> ${result.data.nama}</p>
+                            <p><strong>Email:</strong> ${result.data.email}</p>
+                            <p><strong>Nomor:</strong> ${result.data.nomor}</p>
+                            <p><strong>Pesan:</strong> ${result.data.pesan}</p>
+                        </div>
+                    `;
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    // Show error messages
+                    alertBox.className = 'alert alert-error show';
+                    let errorHTML = '<strong>❌ Terjadi kesalahan:</strong><ul>';
+                    result.errors.forEach(error => {
+                        errorHTML += `<li>${error}</li>`;
+                    });
+                    errorHTML += '</ul>';
+                    alertBox.innerHTML = errorHTML;
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } catch (error) {
+                alertBox.className = 'alert alert-error show';
+                alertBox.innerHTML = '<strong>❌ Error:</strong> Gagal mengirim data ke server. Pastikan server sedang berjalan.';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } finally {
+                // Enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = '✉️ Kirim Data';
+            }
+        });
+    </script>
+</body>
+</html>
